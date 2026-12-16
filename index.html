@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mentorship</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-title" content="Mentorship">
+<meta name="application-name" content="Mentorship">
+<meta name="theme-color" content="#0A1B5F">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+  // ===== The ONE line to edit: paste the app's /exec link between the quotes =====
+  var APP_URL = 'PASTE_YOUR_EXEC_LINK_HERE';
+  // ===============================================================================
+
+  var ready = APP_URL.indexOf('https://') === 0;
+  var params = new URLSearchParams(location.search);
+  // Opened from a Home Screen icon (its saved link ends in ?home=1): go straight to the app.
+  if (ready && params.has('home')) {
+    location.replace(APP_URL);
+  } else if (!params.has('home')) {
+    // Tag this page's link so that a Home Screen icon saved from here opens the app directly.
+    try { history.replaceState(null, '', location.pathname + '?home=1'); } catch (e) {}
+  }
+</script>
+<style>
+  :root { --navy:#0A1B5F; --blue:#0061FF; --ink:#22304f; --soft:#F3F8FE; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+         background:linear-gradient(180deg,#132A86 0%,var(--navy) 55%); color:var(--ink);
+         display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { background:#fff; border-radius:20px; max-width:420px; width:100%; padding:32px 26px 26px; text-align:center;
+          box-shadow:0 18px 40px rgba(0,0,0,.25); }
+  .card img { width:88px; height:88px; border-radius:20px; }
+  .eyebrow { margin:18px 0 4px; font-size:12px; letter-spacing:.12em; font-weight:700; color:var(--blue); }
+  h1 { margin:0 0 6px; font-size:26px; color:var(--navy); }
+  .sub { margin:0 0 22px; font-size:15px; line-height:1.45; color:#4a5878; }
+  .btn { display:block; background:var(--blue); color:#fff; text-decoration:none; font-weight:700; font-size:17px;
+         padding:15px; border-radius:12px; }
+  .btn:active { opacity:.85; }
+  .add { margin-top:22px; background:var(--soft); border-radius:14px; padding:16px 16px 6px; text-align:left; }
+  .add h2 { margin:0 0 8px; font-size:15px; color:var(--navy); }
+  .add ol { margin:0; padding-left:20px; font-size:14px; line-height:1.5; }
+  .add li { margin-bottom:8px; }
+  .share { display:inline-block; width:15px; height:18px; vertical-align:-3px; }
+  .hide { display:none; }
+  .warn { margin-top:16px; font-size:13px; color:#7A4A00; background:#FFF4E5; border-radius:10px; padding:10px; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <img src="apple-touch-icon.png" alt="">
+    <div class="eyebrow">OPENLANE</div>
+    <h1>Mentorship Program</h1>
+    <p class="sub">Your plan, Zoom meeting agendas, and check-ins, all in one place.</p>
+    <a class="btn" id="open" href="#">Open the app</a>
+
+    <section class="add" id="ios">
+      <h2>Add it to your Home Screen (iPhone or iPad)</h2>
+      <ol>
+        <li>Open this page in <b>Safari</b>.</li>
+        <li>Tap the Share button
+          <svg class="share" viewBox="0 0 15 18" aria-hidden="true"><path d="M7.5 1v10M4 4.5 7.5 1 11 4.5M3 7.5H1.5v9h12v-9H12" fill="none" stroke="#0061FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          at the bottom (on iPad, at the top).</li>
+        <li>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+      </ol>
+    </section>
+
+    <section class="add hide" id="android">
+      <h2>Add it to your Home Screen (Android)</h2>
+      <ol>
+        <li>Open this page in <b>Chrome</b>.</li>
+        <li>Tap the <b>⋮</b> menu in the top-right corner.</li>
+        <li>Tap <b>Add to Home screen</b>, then <b>Add</b>.</li>
+      </ol>
+    </section>
+
+    <div class="warn hide" id="notready">The app link hasn't been added to this page yet.</div>
+  </main>
+<script>
+  var openBtn = document.getElementById('open');
+  if (ready) { openBtn.href = APP_URL; }
+  else { openBtn.removeAttribute('href'); openBtn.style.opacity = .5; document.getElementById('notready').classList.remove('hide'); }
+  if (/android/i.test(navigator.userAgent)) {
+    document.getElementById('ios').classList.add('hide');
+    document.getElementById('android').classList.remove('hide');
+  }
+</script>
+</body>
+</html>
